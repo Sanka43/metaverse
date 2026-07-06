@@ -1,0 +1,508 @@
+:root {
+  --text: #f7fbff;
+  --muted: #b7c3ce;
+  --line: rgba(255, 255, 255, 0.18);
+  --glass: rgba(5, 12, 20, 0.56);
+  --glass-strong: rgba(6, 13, 21, 0.78);
+  --cyan: #51e7ff;
+  --green: #9cff6a;
+  --amber: #ffd166;
+  --red: #ff5c7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #061018;
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.flight-app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(74, 146, 202, 0.16), transparent 45%),
+    #061018;
+}
+
+#worldCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #07121b;
+}
+
+.flight-app::before,
+.flight-app::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flight-app::before {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(circle at 50% 48%, black, transparent 74%);
+}
+
+.flight-app::after {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+}
+
+.hud,
+.hero-copy,
+.control-dock,
+.telemetry,
+.gesture-panel,
+.gesture-map,
+.game-alert {
+  position: absolute;
+  z-index: 2;
+}
+
+.hud-top {
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  background:
+    linear-gradient(135deg, var(--cyan), transparent 48%),
+    linear-gradient(315deg, var(--amber), transparent 54%),
+    rgba(255, 255, 255, 0.12);
+  clip-path: polygon(50% 0, 96% 100%, 50% 78%, 4% 100%);
+  filter: drop-shadow(0 0 16px rgba(81, 231, 255, 0.45));
+}
+
+.status-pill,
+.telemetry,
+.gesture-panel,
+.gesture-map,
+.control-dock,
+.game-alert {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.3);
+}
+
+.status-pill {
+  min-width: 156px;
+  padding: 11px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.hero-copy {
+  left: 34px;
+  bottom: 138px;
+  width: min(520px, calc(100vw - 68px));
+  pointer-events: none;
+}
+
+.hero-copy p {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  max-width: 10ch;
+  color: var(--text);
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 0.94;
+  letter-spacing: 0;
+  text-shadow: 0 18px 60px rgba(0, 0, 0, 0.46);
+}
+
+.control-dock {
+  left: 34px;
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+
+.primary-btn,
+.icon-btn {
+  min-height: 46px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.primary-btn {
+  min-width: 172px;
+  padding: 0 18px;
+  background: rgba(81, 231, 255, 0.14);
+}
+
+.icon-btn {
+  min-width: 76px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+
+.primary-btn:hover,
+.icon-btn:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.telemetry {
+  top: 92px;
+  right: 22px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(86px, 1fr));
+  gap: 1px;
+  overflow: hidden;
+}
+
+.telemetry div {
+  display: grid;
+  gap: 6px;
+  min-height: 72px;
+  padding: 13px 14px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.telemetry span,
+.map-item small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.telemetry strong {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.gesture-panel {
+  right: 22px;
+  bottom: 22px;
+  width: 300px;
+  overflow: hidden;
+}
+
+.camera-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #02060a;
+}
+
+.camera-wrap video,
+.camera-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-wrap canvas {
+  pointer-events: none;
+}
+
+.finger-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 10px;
+}
+
+.finger-chip {
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.finger-chip.is-open {
+  border-color: rgba(156, 255, 106, 0.62);
+  background: rgba(156, 255, 106, 0.16);
+  color: var(--text);
+}
+
+#gestureText {
+  min-height: 42px;
+  margin: 0;
+  padding: 0 12px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.gesture-map {
+  left: 50%;
+  top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 92px);
+  gap: 1px;
+  overflow: hidden;
+  translate: -50% 0;
+}
+
+.map-item {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  min-height: 86px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  text-align: center;
+}
+
+.map-item strong {
+  font-size: 13px;
+}
+
+.map-icon {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.map-icon::before,
+.map-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--cyan);
+}
+
+.map-icon.fist::before {
+  border-radius: 8px;
+  background: rgba(255, 92, 122, 0.2);
+}
+
+.map-icon.palm::before {
+  border-radius: 12px 12px 8px 8px;
+  background: rgba(156, 255, 106, 0.16);
+}
+
+.map-icon.palm::after,
+.map-icon.point::after {
+  left: 12px;
+  top: -10px;
+  width: 7px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(81, 231, 255, 0.16);
+}
+
+.map-icon.point::before {
+  top: 10px;
+  height: 20px;
+  border-radius: 8px;
+}
+
+.is-forward #modeText {
+  color: var(--green);
+}
+
+.is-back #modeText {
+  color: var(--red);
+}
+
+.is-steer #modeText {
+  color: var(--cyan);
+}
+
+.game-alert {
+  left: 50%;
+  bottom: 38px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 210px;
+  padding: 12px 18px;
+  translate: -50% 0;
+  text-align: center;
+  opacity: 0.86;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.game-alert strong {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.game-alert span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.game-alert.is-danger {
+  border-color: rgba(255, 92, 122, 0.72);
+  background: rgba(72, 8, 18, 0.72);
+  color: #fff1f4;
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .flight-app {
+    min-height: 100svh;
+  }
+
+  .hud-top {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .gesture-map {
+    top: 62px;
+    grid-template-columns: repeat(3, minmax(72px, 1fr));
+    width: calc(100vw - 28px);
+  }
+
+  .telemetry {
+    left: 14px;
+    right: 14px;
+    top: auto;
+    bottom: 324px;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .gesture-panel {
+    right: 14px;
+    bottom: 14px;
+    width: min(340px, calc(100vw - 28px));
+  }
+
+  .control-dock {
+    left: 14px;
+    right: 14px;
+    bottom: 382px;
+    justify-content: center;
+  }
+
+  .hero-copy {
+    left: 18px;
+    right: 18px;
+    bottom: 468px;
+    width: auto;
+  }
+
+  .game-alert {
+    left: 14px;
+    right: 14px;
+    top: 168px;
+    bottom: auto;
+    min-width: 0;
+    translate: 0 0;
+  }
+
+  .hero-copy h1 {
+    max-width: 12ch;
+    font-size: clamp(40px, 12vw, 58px);
+  }
+}
+
+@media (max-width: 520px) {
+  .flight-app {
+    min-height: 840px;
+  }
+
+  .status-pill {
+    min-width: 118px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .telemetry strong {
+    font-size: 15px;
+  }
+
+  .primary-btn {
+    flex: 1;
+    min-width: 0;
+  }
+}

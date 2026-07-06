@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>First Plane Live Control</title>
+    <link rel="stylesheet" href="styles.css?v=flight-game-2" />
+  </head>
+  <body>
+    <main class="flight-app">
+      <canvas id="worldCanvas" aria-label="Live 3D flight world"></canvas>
+
+      <section class="hud hud-top">
+        <a class="brand" href="#" aria-label="First Plane home">
+          <span class="brand-mark"></span>
+          <span>First Plane</span>
+        </a>
+        <div class="status-pill" id="systemStatus">System ready</div>
+      </section>
+
+      <section class="hero-copy" aria-label="Flight control intro">
+        <p>Live Gesture Flight</p>
+        <h1>Move the plane with your fingers.</h1>
+      </section>
+
+      <section class="control-dock" aria-label="Flight controls">
+        <button class="primary-btn" id="controlBtn" type="button">Start camera</button>
+        <button class="icon-btn" id="resetBtn" type="button" title="Reset flight">Reset</button>
+      </section>
+
+      <section class="telemetry" aria-label="Flight telemetry">
+        <div>
+          <span>Mode</span>
+          <strong id="modeText">Idle</strong>
+        </div>
+        <div>
+          <span>Speed</span>
+          <strong id="speedText">0%</strong>
+        </div>
+        <div>
+          <span>Altitude</span>
+          <strong id="altitudeText">0</strong>
+        </div>
+        <div>
+          <span>Score</span>
+          <strong id="scoreText">0</strong>
+        </div>
+        <div>
+          <span>Shield</span>
+          <strong id="shieldText">100%</strong>
+        </div>
+      </section>
+
+      <section class="game-alert" id="gameAlert" aria-label="Game alert">
+        <strong>Clear runway</strong>
+        <span>Dodge the gates</span>
+      </section>
+
+      <section class="gesture-panel" id="gesturePanel" aria-label="Camera and finger state">
+        <div class="camera-wrap">
+          <video id="camera" playsinline muted></video>
+          <canvas id="landmarkCanvas"></canvas>
+        </div>
+        <div class="finger-row" aria-label="Detected fingers">
+          <span class="finger-chip" data-finger="thumb">Thumb</span>
+          <span class="finger-chip" data-finger="index">Index</span>
+          <span class="finger-chip" data-finger="middle">Middle</span>
+          <span class="finger-chip" data-finger="ring">Ring</span>
+          <span class="finger-chip" data-finger="pinky">Pinky</span>
+        </div>
+        <p id="gestureText">Camera off</p>
+      </section>
+
+      <section class="gesture-map" aria-label="Gesture map">
+        <div class="map-item">
+          <span class="map-icon fist"></span>
+          <strong>Closed</strong>
+          <small>Back</small>
+        </div>
+        <div class="map-item">
+          <span class="map-icon palm"></span>
+          <strong>Open</strong>
+          <small>Forward</small>
+        </div>
+        <div class="map-item">
+          <span class="map-icon point"></span>
+          <strong>Index</strong>
+          <small>Steer</small>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script type="module" src="script.js?v=flight-game-2"></script>
+  </body>
+</html>
